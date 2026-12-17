@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compliance &amp; Trust — Interstitium Advisory</title>
+<meta name="description" content="Interstitium Advisory's compliance posture, stated at ledger truth: post-quantum encryption implemented at the edge, HIPAA aligned — BAA before PHI, NIST 800-171 self-assessment 11 satisfied / 6 partial / 0 not satisfied, PCI DSS SAQ A posture — and, just as plainly, what the firm does not claim.">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Interstitium Advisory">
+<meta property="og:title" content="Compliance &amp; Trust — Interstitium Advisory">
+<meta property="og:description" content="Exactly which frameworks govern our work, what is implemented today, what is aligned or in progress, and what we do not claim — every statement backed by a dated evidence record.">
+<meta property="og:url" content="https://interstitiumadvisory.com/compliance">
+<link rel="canonical" href="https://interstitiumadvisory.com/compliance">
+<meta property="og:image" content="https://interstitiumadvisory.com/assets/hero-emblem-1600.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261212a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="nav">
+<a class="brand" href="/"><img src="/assets/emblem-color-512.webp" alt="Interstitium Advisory emblem"><span class="wm">Interstitium Advisory<small>AI · Data Science · Software Engineering</small></span></a>
+<nav>
+<a href="/services">Services</a>
+<a href="/government">Government</a>
+<a href="/work">Work</a>
+<a href="/compliance">Compliance &amp; Trust</a>
+<a href="/contract">Contract</a>
+<a href="/portal">Client Portal</a>
+<a class="cta" href="/rfq">Submit an RFQ</a>
+</nav>
+</div></header>
+<main id="main">
+<section class="band">
+<div class="band-inner">
+<div>
+<p class="eyebrow">Compliance &amp; Trust</p>
+<h1>Stated plainly, verified on the record.</h1>
+<p class="lede">Interstitium Advisory is a security-first engineering practice. This page states exactly which frameworks govern our work, what is implemented on our systems today, what is aligned or in progress, and — just as plainly — what we do not claim. Every statement is backed by a dated evidence record we will share with your procurement or security-review team on request.</p>
+</div>
+<img class="emblem" src="/assets/emblem-color-1024.webp" alt="Interstitium Advisory emblem — layered hexagonal lattice in gold and platinum">
+</div>
+</section>
+
+<section>
+<div class="claim reveal">
+<h3>Post-quantum encryption <span class="chip impl">Implemented at the edge</span></h3>
+<p>All of our public web properties — interstitiumlabs.dev, enmanueldmejia.com, and plazadelaluna.com — serve TLS 1.3 with <strong>post-quantum hybrid key exchange: ML-KEM-768 (FIPS 203) combined with X25519</strong>. A client that supports it (current Chrome, Edge, and Firefox) negotiates the hybrid group by default, which protects session keys against harvest-now-decrypt-later collection by a future quantum computer. This is not a roadmap item: it was <strong>verified on 2026-12-08 by an independent TLS scan (Qualys SSL Labs), which graded every endpoint of all three properties A+</strong> and listed X25519MLKEM768 as the lead key-exchange group on each one. HSTS is enforced on all endpoints.</p>
+<p>Stated with equal precision, the legs that are not yet post-quantum: email transport between providers (no major mailbox provider offers post-quantum key exchange to customers today), administrative VPN transport, and WebAuthn signature algorithms — all industry-wide migration items that we track and will adopt as the providers ship them. Our payment flow never touches card data at all (see PCI DSS, below), and our public sites are served directly from the edge platform, so there is no classical origin hop behind the post-quantum edge.</p>
+<p>This site itself — interstitiumadvisory.com — carries the same posture, verified in its own independent SSL Labs scan on 2026-12-08: <strong>grade A+ on every endpoint, X25519MLKEM768 as the lead key-exchange group, TLS 1.2 and 1.3 only, HSTS enforced</strong>. (Its first scan the same morning graded B — TLS 1.0/1.1 were still enabled and HSTS was absent on the new zone; both were corrected, and the A+ above is the post-correction re-scan.)</p>
+<p>This domain is held to the same standard: interstitiumadvisory.com and its defensive domains (interstitiumadvisory.ai, interstitiumadvisory.io) were verified on 2026-12-08 in the same independent SSL Labs scan series — <strong>grade A+ on every endpoint</strong>, X25519MLKEM768 as the lead key-exchange group, TLS 1.2 minimum, and HSTS enforced.</p>
+</div>
+
+<div class="claim reveal">
+<h3>HIPAA <span class="chip align">Aligned — BAA before PHI</span></h3>
+<p>There is no such thing as HIPAA "certification," and we do not claim one. What we have is real: our administrative and technical safeguards are mapped control by control to the HIPAA Security Rule (45 CFR Part 164, Subpart C) — access control with unique accounts and MFA/passkeys, audit controls, transmission security with the post-quantum edge described above, documented incident procedures, and a written security risk analysis maintained on an annual review cycle. We sign Business Associate Agreements for healthcare engagements, and our engagement process is gated: <strong>protected health information does not enter our systems until a BAA is executed for that engagement</strong>, and it never enters our public websites, demonstrations, or AI systems. The safeguard mapping and BAA template are available to your compliance team on request.</p>
+</div>
+
+<div class="claim reveal">
+<h3>Federal contracting readiness — NIST 800-171 / CMMC Level 1 / FAR 52.204-21 <span class="chip ready">Readiness — self-assessed</span></h3>
+<p>We have completed a documented self-assessment (2026-12-08) against the 17 NIST SP 800-171 practices that make up CMMC Level 1, which encompass the 15 basic safeguarding requirements of FAR 52.204-21: <strong>11 practices satisfied, 6 partially satisfied, none unsatisfied</strong> — with the partial items named in our ledger (formal maintenance logging, a media-sanitization procedure document, and endpoint disk-encryption verification in progress). We do not claim CMMC certification; Level 1 is an annual self-assessment and affirmation, which we will execute and file in SPRS when a solicitation requires it. Our broader control posture is mapped to NIST SP 800-53 (moderate baseline) and the NIST Cybersecurity Framework 2.0, with a substantial share of controls inherited from our FedRAMP-authorized cloud providers — inheritance we identify as such rather than claim as our own.</p>
+</div>
+
+<div class="claim reveal">
+<h3>Endpoint security — zero-trust controls <span class="chip ready">Implementation in progress</span></h3>
+<p>We are implementing a zero-trust endpoint control set of the ThreatLocker class — application allowlisting, ringfencing of application behavior, elevation control, and storage and network access controls — on our own estate, because we hold our own systems to the standard we would deploy for you. Status today: <strong>implementation in progress</strong>; individual controls will be listed here as each is verified live on our systems. (ThreatLocker™ itself is a third-party vendor product; we describe the control class, and we do not represent vendor deployments we have not made.)</p>
+</div>
+
+<div class="claim reveal">
+<h3>Change &amp; access discipline — SOX ITGC <span class="chip align">Aligned</span></h3>
+<p>For clients subject to Sarbanes-Oxley, a vendor's change management becomes part of your IT general controls. Ours is strict by construction: production changes deploy only from canonical configurations, serialized under a deploy lock, and every change is verified by reading the live surface back before it is counted as done. Access runs on unique accounts with MFA/passkeys from a single managed credential vault, and our operations are watched around the clock by automated health monitoring with documented incident-response procedures. We describe this as SOX ITGC-aligned discipline — we are not a SOX issuer and claim no SOX certification.</p>
+</div>
+
+<div class="claim reveal">
+<h3>SOC 2 and ISO/IEC 27001 <span class="chip ready">Readiness</span> <span class="chip align">Alignment</span></h3>
+<p>Our controls are mapped to the SOC 2 Trust Services Criteria and to ISO/IEC 27001 Annex A, and the mappings are available on request. We do not hold a SOC 2 report or an ISO 27001 certificate today; both are paid, auditor-delivered engagements, and we will not imply otherwise. If your procurement process requires one, talk to us — the readiness work is done, and the remaining step is the audit itself.</p>
+</div>
+
+<div class="claim reveal">
+<h3>Payments — PCI DSS <span class="chip impl">SAQ A posture</span></h3>
+<p>This site has no checkout and takes no card payment: engagements start with a conversation and are quoted per assignment. Where card payment is used for an engagement, it is processed by Stripe through Stripe-hosted checkout, so card data goes from your browser to Stripe and never touches our systems — we do not receive, process, store, or transmit cardholder data, which is the PCI DSS SAQ A posture. There is no card data on our estate to breach.</p>
+</div>
+
+<div class="claim reveal">
+<h3>Accessibility — Section 508 / WCAG 2.2 AA <span class="chip align">Aligned</span></h3>
+<p>Our Advisory pages are built to WCAG basics and audited for them: semantic landmarks, skip-to-content navigation, programmatically labeled forms, and alternative text are verified in our source of record. We describe this as alignment, not conformance certification: we have not yet commissioned a full WCAG 2.2 AA audit or a VPAT/ACR, and we will say so in any solicitation that asks.</p>
+</div>
+
+<div class="claim reveal">
+<h3>Privacy <span class="chip align">First-party data only</span></h3>
+<p>Our analytics are first-party and aggregate: no advertising trackers, no third-party analytics beacons, no sale or sharing of personal information, ever. Engagement inquiries are used to answer the inquiry. Our <a href="/privacy">Privacy Notice</a> describes this site's data flows, retention, and your access, export, and deletion rights in detail.</p>
+</div>
+
+<div class="claim reveal">
+<h3>What we do not claim <span class="chip not">Not claimed</span></h3>
+<p>FedRAMP authorization (we build on FedRAMP-authorized providers; we are not an authorized offering), StateRAMP, CJIS, IRS Publication 1075, ITAR-registered work, SOC 2 or ISO 27001 certification, CMMC certification, and HIPAA certification (which does not exist). If a framework matters to your solicitation and is not addressed above, ask — the answer will be as specific as this page.</p>
+<p class="muted">Framework statuses verified 2026-12-08. This page is reviewed on every material change to our systems and at least annually. Questions about the program, or a framework your solicitation requires? Ask directly: <a href="mailto:contact@interstitiumadvisory.com">contact@interstitiumadvisory.com</a>.</p>
+</div>
+</section>
+</main>
+<footer class="site">
+<div class="foot">
+<div>
+<div class="fbrand"><img src="/assets/emblem-color-512.webp" alt="Interstitium Advisory emblem"><div>
+<h4>Interstitium Advisory</h4>
+<p>Consulting practice of Enmanuel D. Mejia, sole proprietor.<br>Mailing: 2 Margin Street, #561, Salem, MA 01970<br>Presented location: Boston, MA · Engagements worldwide</p>
+</div></div>
+</div>
+<div>
+<h4>Contact</h4>
+<p><a href="mailto:enmanuel@interstitiumadvisory.com">enmanuel@interstitiumadvisory.com</a> — Enmanuel D. Mejia, principal<br>
+<a href="mailto:contact@interstitiumadvisory.com">contact@interstitiumadvisory.com</a><br>
+<a href="mailto:rfq@interstitiumadvisory.com">rfq@interstitiumadvisory.com</a><br>
+<a href="mailto:hello@interstitiumadvisory.com">hello@interstitiumadvisory.com</a><br>
+(978) 258-2922</p>
+</div>
+<div>
+<h4>Legal</h4>
+<p><a href="/privacy">Privacy Notice</a><br>
+<a href="/terms">Terms of Use</a><br>
+<a href="/license">License &amp; Credits</a><br>
+<a href="/compliance">Compliance &amp; Trust</a></p>
+</div>
+<div>
+<h4>Sister properties</h4>
+<p><a href="https://interstitiumlabs.dev">Interstitium Labs — free learning platform</a><br>
+<a href="https://enmanueldmejia.com">enmanueldmejia.com — portfolio</a><br>
+<a href="https://enmanueldmejia.com/consulting.html">Portfolio consulting page</a></p>
+</div>
+<div>
+<h4>Connect</h4>
+<p><a href="https://www.linkedin.com/in/enmanuelmejia">LinkedIn — Enmanuel D. Mejia</a><br>
+<a href="https://github.com/EnmanuelMejia">GitHub — EnmanuelMejia</a><br>
+<a href="https://x.com/EnmanuelDMejia">X — @EnmanuelDMejia</a></p>
+</div>
+</div>
+<p class="legal">© 2026 Enmanuel D. Mejia, dba Interstitium Advisory. Work samples referenced on this site are demonstration work samples and exercises, labeled as such wherever they appear — they are not presented as paid engagements.</p>
+</footer>
+<script src="/hero.js?v=20261208b" defer></script>
+<script src="/sound.js?v=20261212a" defer></script>
+<script src="/analytics/config.js" defer></script>
+<script src="/assets/il-analytics.js" defer></script>
+</body>
+</html>
