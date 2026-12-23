@@ -1,8 +1,11 @@
 /* Interstitium Advisory — site-wide 3D sound layer (2026-12-12).
  * Design of record: sound/SOUND-DESIGN.md. Extends (does not replace) the
  * homepage hero sound in hero.js. Every sound is synthesized — no audio
- * assets. All audio is user-gesture-initiated behind a persistent toggle;
- * default OFF; prefers-reduced-motion suppresses hover ticks and the
+ * assets. Behind a persistent toggle; DEFAULT ON per owner order
+ * 2026-12-18 01:18 EST (cinematic heroes + 3D sound): playback is
+ * attempted on load and completed at the first gesture wherever
+ * autoplay policy requires one; a stored "off" is always respected.
+ * prefers-reduced-motion suppresses hover ticks and the
  * ambient pad; fail-open throughout — any error leaves the page as-is. */
 (function () {
   "use strict";
@@ -237,17 +240,22 @@
         duckPad(heroBtn.getAttribute("aria-pressed") === "true");
       }).observe(heroBtn, { attributes: true, attributeFilter: ["aria-pressed"] });
     }
-    /* Returning visitor with sound on: arm on the stored preference and
-     * start at the first genuine gesture — never on load. */
-    if (pref() === "on") {
+    /* 2026-12-18 (owner order 01:18 EST): sound is ON by default —
+     * arm unless the visitor stored "off", attempt enable immediately
+     * (the context may start suspended under autoplay policy), and
+     * complete at the first genuine gesture. The toggle remains the
+     * control and its stored choice wins on every later visit. */
+    if (pref() !== "off") {
       armed = true;
       var kick = function () {
         doc.removeEventListener("pointerdown", kick, true);
         doc.removeEventListener("keydown", kick, true);
         if (armed && !enabled) enable(false);
+        else if (ctx && ctx.state === "suspended") ctx.resume();
       };
       doc.addEventListener("pointerdown", kick, true);
       doc.addEventListener("keydown", kick, true);
+      enable(false);
     }
   }
 

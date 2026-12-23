@@ -1,0 +1,40 @@
+/* Interstitium Advisory — Noah & Genesis twin surface (Spec Increment 2, FQ-40).
+ * STAGED SOURCE — created 2026-12-17 in the site tree; not deployed.
+ * Deploy rides the FQ-40 ready brief (worker proxy + nav integration +
+ * Mode 09/10 gates). Palette/type inherit styles.css variables. */
+.twins-hero{padding:4.5rem 0 1.5rem}
+.twins-hero h1{font-family:var(--font-display);font-weight:700;letter-spacing:.02em;font-size:2.3rem;line-height:1.15;margin:.4rem 0 .8rem}
+.twins-hero .lede{color:var(--muted);max-width:46rem;font-size:1.06rem}
+.twins-disclosure{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-hi);border:1px solid var(--line);border-radius:999px;display:inline-block;padding:.35rem .8rem;margin-top:1rem}
+.twins-shell{display:grid;grid-template-columns:300px 1fr;gap:1.2rem;margin:2rem 0 4rem}
+@media (max-width:860px){.twins-shell{grid-template-columns:1fr}}
+.twin-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem}
+.twin-pick{display:flex;gap:.6rem;margin-bottom:1rem}
+.twin-pick button{flex:1;background:var(--panel-2);color:var(--platinum);border:1px solid var(--line);border-radius:12px;padding:.7rem .4rem;font-family:var(--font-body);font-size:.95rem;cursor:pointer}
+.twin-pick button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-hi)}
+.twin-stage{aspect-ratio:4/5;border-radius:12px;background:var(--navy-3);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.twin-stage img{width:100%;height:100%;object-fit:cover;display:block}
+.twin-stage .stage-fallback{color:var(--faint);font-family:var(--font-mono);font-size:.75rem;text-align:center;padding:1rem}
+/* Voice-state ring: idle / listening / thinking / speaking / working.
+ * These classes are the CSS half of the FQ-37 state machine; the MetaHuman
+ * motion set (FQ-39 M1–M8) replaces the ring with rig animation on deploy. */
+.twin-stage::after{content:"";position:absolute;inset:0;border-radius:12px;border:2px solid transparent;pointer-events:none;transition:border-color .25s}
+.twin-stage[data-state="listening"]::after{border-color:var(--gold)}
+.twin-stage[data-state="thinking"]::after{border-color:var(--platinum)}
+.twin-stage[data-state="speaking"]::after{border-color:var(--gold-hi)}
+.twin-stage[data-state="working"]::after{border-color:var(--gold-deep)}
+.twin-state-label{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.7rem;text-align:center;min-height:1em}
+.twin-chat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;min-height:520px}
+.twin-log{flex:1;overflow-y:auto;padding:1.1rem;display:flex;flex-direction:column;gap:.8rem}
+.twin-msg{max-width:85%;padding:.7rem .95rem;border-radius:14px;line-height:1.5;font-size:.98rem;white-space:pre-wrap}
+.twin-msg.user{align-self:flex-end;background:var(--panel-2);color:var(--paper)}
+.twin-msg.twin{align-self:flex-start;background:var(--navy-3);color:var(--paper)}
+.twin-msg .who{display:block;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:.3rem}
+.twin-msg .artifact-link{color:var(--gold-hi);text-decoration:underline}
+.twin-controls{border-top:1px solid var(--line-soft);padding:.9rem;display:flex;gap:.6rem;align-items:flex-end}
+.twin-controls textarea{flex:1;background:var(--navy-2);border:1px solid var(--line);border-radius:12px;color:var(--paper);font-family:var(--font-body);font-size:1rem;padding:.65rem .8rem;resize:vertical;min-height:2.6rem}
+.twin-controls button{background:var(--panel-2);color:var(--platinum);border:1px solid var(--line);border-radius:12px;padding:.65rem .9rem;font-family:var(--font-body);cursor:pointer}
+.twin-controls button.primary{background:var(--gold);border-color:var(--gold);color:#14100a;font-weight:600}
+.twin-controls button.mic[aria-pressed="true"]{background:var(--gold);color:#14100a;border-color:var(--gold)}
+.twin-controls button:disabled{opacity:.45;cursor:default}
+.twins-note{color:var(--faint);font-size:.85rem;margin-top:.6rem}
